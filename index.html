@@ -63,7 +63,7 @@
   body{margin:0;background:var(--zinco);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   a{color:inherit}
   img{max-width:100%;display:block}
-  :focus-visible{outline:3px solid var(--cantiere);outline-offset:3px}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 8px var(--cantiere)}
   .wrap{width:min(1120px,92vw);margin-inline:auto}
   .skip{position:absolute;left:1rem;top:-5rem;z-index:50;padding:.75rem 1.1rem;background:var(--cantiere);color:var(--ink);font-weight:700;text-decoration:none;border-radius:3px}
   .skip:focus{top:1rem}
@@ -84,6 +84,15 @@
   .btn-call:hover{background:#ffd24d}
   .btn-wa{border-color:#fff;color:#fff}
   .btn-wa:hover{background:#fff;color:var(--ink)}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  h1,h2,h3{text-wrap:balance}
+  p,blockquote,figcaption{text-wrap:pretty}
+  .strip .ico{display:block;width:2rem;height:2rem;color:var(--patina);margin-bottom:.6rem}
+  .strip li.accent .ico{color:#f3d9da}
+  .rev-more{margin:2.4rem 0 0}
+  footer .foot-call{font-size:1.05rem;color:#fff;margin-bottom:.8rem}
+  footer .foot-call a{display:inline;padding:0;color:var(--cantiere);font-weight:700;text-decoration:none}
   .btn-ink{border-color:var(--ink);color:var(--ink)}
   .btn-ink:hover{background:var(--ink);color:#fff}
   .top .btn{padding:.7rem 1.05rem}
@@ -147,7 +156,7 @@
   .slant.deep{--cut:clamp(3.2rem,7vw,5.5rem)}
 
   /* Apparizione morbida dei contenuti mentre si scorre (si disattiva da sola se il visitatore riduce le animazioni) */
-  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal{opacity:0;transform:translateY(10px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1)}
   .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
   .sec-head{max-width:40rem;margin-bottom:2.6rem}
@@ -195,7 +204,7 @@
   .reviews{background:var(--lamiera);color:#fff}
   .reviews h2{color:#fff}
   .quote-main{margin:0 0 2.4rem;max-width:46rem}
-  .quote-main blockquote{margin:0;font:600 clamp(1.45rem,3.4vw,2.3rem)/1.22 var(--display)}
+  .quote-main blockquote{margin:0;font:600 clamp(1.45rem,3.4vw,2.3rem)/1.3 var(--display)}
   .who{margin-top:1rem;color:#b7c2c8;font-size:.95rem}
   .quote-side{display:grid;gap:1.6rem;border-top:1px solid rgba(255,255,255,.25);padding-top:1.6rem}
   .quote-side figure{margin:0}
@@ -216,9 +225,9 @@
   .phone{display:inline-block;font:800 clamp(2.2rem,7vw,3.8rem)/1 var(--display);text-decoration:none;margin:.2rem 0 1rem;padding-block:.3rem;color:var(--cantiere)}
   .phone:hover{text-decoration:underline;text-underline-offset:.2em}
   dl.info{margin:0;display:grid;gap:1rem}
-  dl.info dt{font-size:.88rem;color:#9fb0b8;margin-bottom:.1rem}
+  dl.info dt{font-size:.95rem;color:#9fb0b8;margin-bottom:.1rem}
   dl.info dd{margin:0;font-size:1.08rem}
-  dl.info dd a{display:inline-block;padding-block:.3rem;text-underline-offset:.2em}
+  dl.info dd a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .contact .cta-row{margin-top:1.8rem}
   .where{border:1px solid rgba(255,255,255,.25);padding:1.6rem;border-radius:3px;align-self:start}
   .where h3{font:700 1.4rem/1.1 var(--display);margin:0}
@@ -227,11 +236,11 @@
   .map{position:relative;aspect-ratio:4/3;margin:0 0 1.2rem;border-radius:3px;overflow:hidden;background:var(--lamiera)}
   .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .map-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1rem;text-align:center;background:rgba(20,28,32,.55)}
-  .map-cover small{color:#d3dade;font-size:.82rem;max-width:20rem}
+  .map-cover small{color:#d3dade;font-size:.9rem;max-width:20rem}
 
   footer{background:#141c20;color:#9fb0b8;font-size:.9rem;padding-block:1.8rem 5.5rem}
   footer p{margin:.2rem 0}
-  footer a{color:#cfd8dc}
+  footer a{color:#cfd8dc;display:inline-block;padding-block:.6rem}
 
   /* Barra fissa su telefono */
   .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem;background:var(--ink);border-top:1px solid #000}
@@ -275,7 +284,7 @@
   @media (max-width:1023px){
     .infobar-area{display:none}   /* su tablet la barra resta su una riga */
     /* didascalie delle foto piccole: più compatte e su un velo più scuro */
-    .mosaic .shot:not(:first-child) figcaption{font-size:.8rem;line-height:1.3;padding:2.4rem .6rem .5rem;background:linear-gradient(transparent,rgba(18,26,31,.94) 60%)}
+    .mosaic .shot:not(:first-child) figcaption{font-size:.9rem;line-height:1.3;padding:2.4rem .6rem .5rem;background:linear-gradient(transparent,rgba(18,26,31,.94) 60%)}
   }
   @media (max-width:959px){
     .menu-btn{margin-left:auto}
@@ -289,11 +298,13 @@
     .top-call{display:none}
     /* su telefono le scritte coprono tutta la larghezza: velo più scuro in alto, il tetto resta visibile in basso */
     .hero{background:
-      linear-gradient(180deg,rgba(18,26,31,.86) 0%,rgba(18,26,31,.74) 55%,rgba(18,26,31,.38) 100%),
+      linear-gradient(180deg,rgba(18,26,31,.92) 0%,rgba(18,26,31,.84) 46%,rgba(18,26,31,.2) 70%,rgba(18,26,31,0) 100%),
       url("images/hero-tetto.jpg") 30% bottom/cover,
       var(--lamiera)}
     /* nei contatti Chiama e WhatsApp sono già nella barra fissa in basso: niente doppioni */
     .contact .cta-row{display:none}
+    .hero .strip{margin-top:12rem}
+    .slant,.slant.deep{--cut:2rem}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -346,7 +357,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
             Chiama +39 338 589 7686
           </a>
-          <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto.">Scrivi su WhatsApp</a>
+          <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>Scrivi su WhatsApp</a>
         </div>
         <ul class="hero-facts">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dal Lunedì al Sabato, 8:00 - 18:00</li>
@@ -358,9 +369,9 @@
     <div class="wrap">
       <h2 class="sr-only">I nostri punti di forza</h2>
       <ol class="strip">
-        <li><span class="n" aria-hidden="true">01</span><h3>Oltre 36 anni di esperienza</h3><p>Case, capannoni, grandi coperture e piccole riparazioni: conosciamo ogni tipo di tetto e ogni tipo di problema.</p></li>
-        <li class="accent"><span class="n" aria-hidden="true">02</span><h3>Sopralluogo gratuito</h3><p>Veniamo a vedere il tetto di persona e ti consegniamo subito una prima bozza di preventivo.</p></li>
-        <li><span class="n" aria-hidden="true">03</span><h3>Sicurezza certificata</h3><p>Linee vita installate e certificate, per lavorare in quota in sicurezza anche in futuro.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 12 4l10 8"/><path d="M5 11v9h14v-9"/></svg><h3>Oltre 36 anni di esperienza</h3><p>Case, capannoni, grandi coperture e piccole riparazioni: conosciamo ogni tipo di tetto e ogni tipo di problema.</p></li>
+        <li class="accent"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><h3>Sopralluogo gratuito</h3><p>Veniamo a vedere il tetto di persona e ti consegniamo subito una prima bozza di preventivo.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Sicurezza certificata</h3><p>Linee vita installate e certificate, per lavorare in quota in sicurezza anche in futuro.</p></li>
       </ol>
     </div>
   </section>
@@ -381,7 +392,7 @@
         <div class="path">
           <h3>Devi rifare il tetto?</h3>
           <p>Rifacimenti, lattoneria e impermeabilizzazioni per case e capannoni: si parte sempre dal sopralluogo gratuito.</p>
-          <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto.">Scrivici su WhatsApp</a>
+          <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>Scrivici su WhatsApp</a>
         </div>
       </div>
     </div>
@@ -474,10 +485,10 @@
         <figure class="shot" data-n="Foto 2"><img src="images/lavoro-11.jpg" alt="Rifacimento della copertura di un capannone in lamiera grecata" loading="lazy" width="1200" height="783" onerror="this.remove()"><figcaption>Rifacimento copertura in lamiera grecata</figcaption></figure>
         <figure class="shot" data-n="Foto 3"><img class="v" src="images/lavoro-12.jpg" alt="Copertura in lamiera effetto coppo color rosso tegola" loading="lazy" width="1000" height="1200" onerror="this.remove()"><figcaption>Copertura in lamiera effetto coppo, rosso tegola</figcaption></figure>
         <figure class="shot" data-n="Foto 4"><img class="v" src="images/lavoro-13.jpg" alt="Scossalina e comignolo su copertura in lamiera effetto coppo" loading="lazy" width="1000" height="1200" onerror="this.remove()"><figcaption>Scossalina e comignolo</figcaption></figure>
-        <figure class="shot" data-n="Foto 5"><img src="images/lavoro-02.jpg" alt="Canale di gronda e pluviale in rame" loading="lazy" onerror="this.remove()"><figcaption>Lattoneria in rame: canale di gronda e pluviale</figcaption></figure>
+        <figure class="shot" data-n="Foto 5"><img src="images/lavoro-02.jpg" alt="Canale di gronda e pluviale in rame" loading="lazy" width="960" height="540" onerror="this.remove()"><figcaption>Lattoneria in rame: canale di gronda e pluviale</figcaption></figure>
         <figure class="shot" data-n="Foto 6"><img class="v" src="images/lavoro-14.jpg" alt="Canale di gronda in lamiera su capannone" loading="lazy" width="1000" height="1200" onerror="this.remove()"><figcaption>Canale di gronda in lamiera su capannone</figcaption></figure>
-        <figure class="shot" data-n="Foto 7"><img src="images/lavoro-06.jpg" alt="Sfiati e comignoli in lamiera su copertura" loading="lazy" onerror="this.remove()"><figcaption>Sfiati e comignoli in lamiera</figcaption></figure>
-        <figure class="shot" data-n="Foto 8"><img src="images/lavoro-05.jpg" alt="Pannelli coibentati sulla copertura di un capannone" loading="lazy" onerror="this.remove()"><figcaption>Pannelli coibentati sulla copertura</figcaption></figure>
+        <figure class="shot" data-n="Foto 7"><img src="images/lavoro-06.jpg" alt="Sfiati e comignoli in lamiera su copertura" loading="lazy" width="1320" height="980" onerror="this.remove()"><figcaption>Sfiati e comignoli in lamiera</figcaption></figure>
+        <figure class="shot" data-n="Foto 8"><img src="images/lavoro-05.jpg" alt="Pannelli coibentati sulla copertura di un capannone" loading="lazy" width="1320" height="886" onerror="this.remove()"><figcaption>Pannelli coibentati sulla copertura</figcaption></figure>
         <figure class="shot" data-n="Foto 9"><img class="v-low" src="images/lavoro-15.jpg" alt="Linea vita: cavo d'acciaio con anello di ancoraggio su copertura effetto coppo" loading="lazy" width="1000" height="1200" onerror="this.remove()"><figcaption>Linea vita: cavo d'acciaio con anello di ancoraggio</figcaption></figure>
       </div>
     </div>
@@ -502,6 +513,7 @@
           <figcaption class="who">Un cliente, su Facebook</figcaption>
         </figure>
       </div>
+      <p class="rev-more"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=L.C.+Coperture+di+Leuzzi+Carmelo+Marcallo+con+Casone" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Leggi tutte le recensioni su Google</a></p>
     </div>
   </section>
 
@@ -533,7 +545,7 @@
         </dl>
         <!-- Il numero grande qui sopra è già il pulsante per chiamare: accanto resta solo WhatsApp -->
         <div class="cta-row">
-          <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto.">Scrivi su WhatsApp</a>
+          <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>Scrivi su WhatsApp</a>
         </div>
       </div>
       <div class="where">
@@ -543,11 +555,11 @@
              Per averla sempre visibile, basta sostituire questo blocco con l'iframe direttamente. -->
         <div class="map" id="map" data-src="https://www.google.com/maps?q=Via+Achille+Grandi+37%2FE%2C+20010+Marcallo+con+Casone+MI&amp;hl=it&amp;z=15&amp;output=embed">
           <div class="map-cover">
-            <button type="button" class="btn btn-call" id="map-load">Mostra la mappa</button>
+            <button type="button" class="btn btn-ghost" id="map-load">Mostra la mappa</button>
             <small>La mappa è fornita da Google Maps e si carica solo se lo scegli.</small>
           </div>
         </div>
-        <a class="btn btn-wa" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Achille+Grandi+37%2FE+Marcallo+con+Casone" rel="noopener">Apri su Google Maps</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Achille+Grandi+37%2FE+Marcallo+con+Casone" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Apri su Google Maps</a>
       </div>
     </div>
   </section>
@@ -555,6 +567,7 @@
 
 <footer>
   <div class="wrap">
+    <p class="foot-call"><a href="tel:+393385897686">+39 338 589 7686</a> &middot; Dal Lunedì al Sabato, <span style="white-space:nowrap">8:00 - 18:00</span></p>
     <p><strong>L.C. Coperture di Leuzzi Carmelo</strong> - ditta individuale</p>
     <p>Via Achille Grandi 37/E, 20010 Marcallo con Casone (MI) - Partita IVA 13104200152 - REA 1615501</p>
     <p><a href="privacy.html">Privacy</a></p>
@@ -562,36 +575,36 @@
 </footer>
 
 <script>
-  // Apparizione dei contenuti mentre si scorre
+  // Apparizione leggera dei contenuti mentre si scorre, in versione "sicura":
+  // - breve (0,35 s) e senza ritardi a cascata;
+  // - mai su numero di telefono, pulsanti Chiama/WhatsApp e contatti: quelli si vedono sempre;
+  // - parte appena il contenuto entra nello schermo, quindi non si vedono spazi vuoti;
+  // - rete di sicurezza: se qualcosa non funziona, dopo 1 secondo tutto diventa visibile comunque.
   (function () {
-    var root = document.documentElement;
-    var items = document.querySelectorAll(".sec-head, .strip li, .path, .svc, .shot, .quote-main, .quote-side figure, .steps li, .contact-grid > div, .about-photo, .about-card");
-    if (!("IntersectionObserver" in window)) return;          // senza supporto: tutto resta visibile
-    root.classList.add("js");
+    if (!("IntersectionObserver" in window)) return;            // senza supporto: tutto resta visibile
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var items = document.querySelectorAll(".sec-head, .strip li, .path, .svc, .shot, .quote-main, .quote-side figure, .steps li, .about-photo, .about-card");
+    var root = document.documentElement, worked = false;
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      worked = true;
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0 });
     items.forEach(function (el) {
+      // quello che è già sullo schermo all'apertura non si anima: compare subito
+      var top = el.getBoundingClientRect().top;
       el.classList.add("reveal");
-      // piccola cascata calcolata dentro ogni gruppo (servizi, foto, passi...), non su tutta la pagina
-      var pos = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.style.transitionDelay = ((pos % 4) * 70) + "ms";
-      io.observe(el);
+      if (top < window.innerHeight) { el.classList.add("in"); } else { io.observe(el); }
     });
-    // Saltando a una sezione dal menu, il suo contenuto è già visibile all'arrivo
-    function showSection(hash) {
-      var target;
-      try { target = hash && hash.length > 1 ? document.querySelector(hash) : null; } catch (e) { target = null; }
-      if (!target) return;
-      target.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); io.unobserve(e); });
-    }
+    root.classList.add("js");
+    function showAll() { items.forEach(function (el) { el.classList.add("in"); }); io.disconnect(); }
+    setTimeout(function () { if (!worked) showAll(); }, 1000);   // rete di sicurezza
+    // saltando a una sezione dal menu, il contenuto è già visibile all'arrivo
     document.addEventListener("click", function (ev) {
-      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
-      if (a) showSection(a.getAttribute("href"));
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]'), target;
+      if (!a) return;
+      try { target = document.querySelector(a.getAttribute("href")); } catch (e) { target = null; }
+      if (target) target.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); io.unobserve(el); });
     });
-    showSection(location.hash);
   })();
 </script>
 <script>
@@ -626,8 +639,8 @@
 </script>
 
 <div class="dock" aria-label="Contatti rapidi">
-  <a class="btn btn-call" href="tel:+393385897686">Chiama</a>
-  <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto.">WhatsApp</a>
+  <a class="btn btn-call" href="tel:+393385897686"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Chiama</a>
+  <a class="btn btn-wa" href="https://wa.me/393385897686?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20il%20mio%20tetto."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>WhatsApp</a>
 </div>
 
 </body>
